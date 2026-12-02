@@ -49,8 +49,8 @@ produced by the scripts listed under How it works.
   communities at 61.0% (95% interval 57.5–64.9%), between 10.1% pessimistic
   and 95.8% optimistic.
 - **Tagging history.** Since 2023 the drivable length with a sidewalk
-  statement has grown by about 660 km a year (ohsome API, half-yearly
-  snapshots from 2012).
+  statement has grown by about 660 km a year (ohsome API version 1,
+  half-yearly snapshots from 2012).
 
 ## How it works
 
@@ -67,8 +67,9 @@ produced by the scripts listed under How it works.
    the sidewalk audit and imagery checks; fits the sidewalk-presence model
    for the audit-calibrated scenario (`sidewalk_calibration_model.py`, run
    through `census/.../CalibrationMain.java`); computes repeat-round agreement
-   (`audit_agreement.py`) and the tagging history from the ohsome API
-   (`tagging_trend.py`); and assembles every number used in the paper into
+   (`audit_agreement.py`) and the tagging history from version 1 of the ohsome
+   API (`tagging_trend.py`, which needs porting to version 2 since version 1
+   was shut down on 30 November 2026); and assembles every number used in the paper into
    one bundle (`paper_data.py`).
 3. **Validation (`validation/`).** Builders for the browser audit forms and
    regression tests for the analysis code.

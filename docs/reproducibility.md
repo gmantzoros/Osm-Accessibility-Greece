@@ -236,12 +236,15 @@ python analysis\sidewalk_calibration_model.py validation\audit_results_v2.csv re
 mvn -f census\pom.xml compile
 java -Xmx16g -cp "census\target\classes;census\target\census.jar" gr.mantzoros.osmaccess.CalibrationMain data\greece-latest.osm.pbf data\strata.json data\profile-bvi.json results\calibration\sidewalk_model.json results\calibration
 python analysis\audit_agreement.py validation\audit_results_v2.csv <repeat-export.csv> results\analysis\audit_agreement.json
-python analysis\tagging_trend.py results\trend
 python analysis\figures_strengthening.py paper\figures
 ```
 
-`tagging_trend.py` sends only its tag filters and the public NUTS-2 polygons to
-the ohsome API; a later query can return slightly different counts.
+The tagging history was computed on 25 November 2026 with version 1 of the
+ohsome API (API 1.10.4). Version 1 was shut down on 30 November 2026, so
+`tagging_trend.py` no longer runs as published. Regenerating the series needs
+its requests ported to version 2 (`https://api.heigit.org/ohsome-api/v2/`; see
+the ohsome v2 migration guide), which may return slightly different counts.
+The script sends only its tag filters and the public NUTS-2 polygons.
 
 ## Package contents and exclusions
 

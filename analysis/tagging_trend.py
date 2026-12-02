@@ -8,6 +8,11 @@ groups of the census, so they describe the trend, not the census inventory.
 The script only sends the filter definitions and the public region polygons to
 the ohsome API (https://api.ohsome.org), which is operated by HeiGIT.
 
+The published series was computed on 25 November 2026 with API version 1.
+Version 1 was shut down on 30 November 2026, so the requests below must be
+ported to version 2 (https://api.heigit.org/ohsome-api/v2/) before this
+script can run again; see docs/reproducibility.md.
+
 Usage:
     python analysis/tagging_trend.py results/trend
 """
