@@ -39,7 +39,9 @@ All values come from `results/impact/unified-conditional-2026-10-09/paper_data.j
   imagery, and a sidewalk was visible at 293. The equal-community share is
   68.9% (58.6–73.6% if unresolved points are counted as all absent or all
   present): 76.6% in city-type communities, 55.2% in towns and suburbs. A
-  missing sidewalk tag is weak evidence that there is no sidewalk.
+  missing sidewalk tag is weak evidence that there is no sidewalk. A blinded
+  repeat of 100 points agreed with the first judgment on 89.8% of the 88
+  points judged in both rounds (Cohen's kappa 0.75).
 
 ## How it works
 

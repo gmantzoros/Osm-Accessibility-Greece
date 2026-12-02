@@ -18,8 +18,10 @@ timestamped preregistration. Do not backdate decisions or observations.
   inclusion probabilities, pool hash and Greek input hash are retained in
   the existing sample/seed metadata. The radius metadata does not mean the
   sidewalk observation is a route segment or whole-way survey.
-- **50 outcome-independent blinded repeats**, not 105, with separate answers.
-  **Withdrawn 2026-11-18** (see Status): no repeat annotations were made.
+- **100 outcome-independent blinded repeats**: two per LAU, chosen by SHA-256
+  of the sample fingerprint, label `repeat-2026-11` and case id
+  (`validation/build_repeat_audit.py`), with separate answers. This replaces
+  the 50-case plan withdrawn on 2026-11-18 (see Status).
 
 Preserve the actual sample, seed, all annotations, existing harness/HTML and
 browser storage. **Do not redraw, substitute cases or regenerate the interface
@@ -86,10 +88,12 @@ independent second-auditor accuracy study is presumed.
    answers regularly and retain versioned durable copies privately.
 2. Browser storage is not backed up by copying HTML. Do not clear it, migrate
    keys, rebuild HTML or infer progress from filesystem inspection.
-3. Finish and export **all 500 primary cases**. The repeat round must unlock
-   **at least 14 days after the latest primary completion**, not after the first
-   case or a partial batch.
-4. Complete the **50** preselected blinded repeats without consulting the
+3. Finish and export **all 500 primary cases**. The original plan unlocked the
+   repeat round 14 days after the latest primary completion; as run, the
+   repeats followed each point's first judgment by a median of 9 days
+   (range 7–63), and agreement for points re-judged at least 14 days later is
+   reported as a sensitivity check.
+4. Complete the **100** preselected blinded repeats without consulting the
    primary exports. Keep rounds separate and retain original timestamps.
 5. Report paired verifiable counts and sidewalk-outcome agreement with missing
    pairs separately. Intra-rater repeatability is not correctness.
@@ -144,9 +148,12 @@ estimand and provenance and must not be silently merged with this one.
 Status (2026-11-18): the primary round is **complete** (500/500). The export
 is retained privately at `validation\audit_results_v2.csv` without repeat rows,
 and the paper reports the full-frame estimates. **Amendment 2026-11-18:** the
-50-case repeat round is withdrawn by the auditor's decision; no repeat
-annotations exist, the repeat steps above no longer apply, and the paper
-states that judgments are single-pass. Separate continuity analysis uses
+50-case repeat round was withdrawn by the auditor's decision. **Amendment
+2026-11-25:** it was replaced by a fresh 100-point blinded repeat round (step 4
+above). Of the 100 points, 88 were judged in both rounds and 12 were
+unverifiable in both; presence agreement was 89.8% (Cohen's kappa 0.75, Gwet's
+AC1 0.83), computed with `analysis/audit_agreement.py`. The repeat export is
+retained privately with the primary export. Separate continuity analysis uses
 `way-point-observations-v2`: raw agreement, temporal-eligible agreement and
 conservative **sample three-point response** bounds, not yield/scaled gain,
 population rates or an `upper95` route claim. Its CLI is:
