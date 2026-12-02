@@ -120,7 +120,8 @@ def check_manifest(root, manifest, corrected_dir):
         for path in source_dir.rglob("*.java")
     }
     normalized_sources = {name.replace("\\", "/"): sha for name, sha in recorded_sources.items()}
-    if normalized_sources != current_sources:
+    # Classes added after the run (CalibrationMain) cannot change it while every recorded source is unchanged.
+    if any(current_sources.get(name) != sha for name, sha in normalized_sources.items()):
         raise ValueError("Corrected Java source has changed since the run")
     recorded_outputs = manifest.get("output_sha256")
     if not isinstance(recorded_outputs, dict) or not set(COMPARISON_FILES).issubset(recorded_outputs):

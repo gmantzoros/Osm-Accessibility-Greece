@@ -20,8 +20,10 @@ accessibility or safe routes.
 
 ## Main results
 
-All values come from `results/impact/unified-conditional-2026-10-09/paper_data.json`
-(model version `conditional-2026-10-09`).
+The first four items come from
+`results/impact/unified-conditional-2026-10-09/paper_data.json` (model version
+`conditional-2026-10-09`). The last two are reported in the manuscript and
+produced by the scripts listed under How it works.
 
 - **Inventory.** The extract has 250,211 km of drivable ways and 20,931
   connected crossing-feature groups. Of these, 425 carry a tactile-paving tag
@@ -42,6 +44,13 @@ All values come from `results/impact/unified-conditional-2026-10-09/paper_data.j
   missing sidewalk tag is weak evidence that there is no sidewalk. A blinded
   repeat of 100 points agreed with the first judgment on 89.8% of the 88
   points judged in both rounds (Cohen's kappa 0.75).
+- **Audit-calibrated connectivity.** A sidewalk-presence model fitted to the
+  audit (cross-validated AUC 0.75) puts the usable share of the 50 audited
+  communities at 61.0% (95% interval 57.5–64.9%), between 10.1% pessimistic
+  and 95.8% optimistic.
+- **Tagging history.** Since 2023 the drivable length with a sidewalk
+  statement has grown by about 660 km a year (ohsome API, half-yearly
+  snapshots from 2012).
 
 ## How it works
 
@@ -55,8 +64,12 @@ All values come from `results/impact/unified-conditional-2026-10-09/paper_data.j
 2. **Analysis (Python, `analysis/`).** Aggregates census output by
    municipality, region and urbanisation class; computes population exposure,
    survey scenarios and the 20-country and three-profile comparisons; analyses
-   the sidewalk audit and imagery checks; and assembles every number used in
-   the paper into one bundle (`paper_data.py`).
+   the sidewalk audit and imagery checks; fits the sidewalk-presence model
+   for the audit-calibrated scenario (`sidewalk_calibration_model.py`, run
+   through `census/.../CalibrationMain.java`); computes repeat-round agreement
+   (`audit_agreement.py`) and the tagging history from the ohsome API
+   (`tagging_trend.py`); and assembles every number used in the paper into
+   one bundle (`paper_data.py`).
 3. **Validation (`validation/`).** Builders for the browser audit forms and
    regression tests for the analysis code.
 
@@ -94,7 +107,8 @@ The results are derived from OSM data and are released under the
   holds the checksums and provenance needed to verify an exact copy.
 - **Administrative boundaries.** GISCO LAU/NUTS files are downloaded and
   prepared locally (`data/prepare_boundaries.py`).
-- **Sidewalk-audit judgments and imagery.** The 500 per-point judgments were
+- **Sidewalk-audit judgments and imagery.** The 500 per-point judgments and
+  the 100 repeat judgments were
   made by inspecting Google Street View, whose terms restrict reuse; only
   aggregated results are published. No imagery is included.
 - **Mapillary caches** (provider data with its own terms).

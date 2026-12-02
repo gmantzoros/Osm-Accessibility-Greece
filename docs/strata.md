@@ -6,7 +6,7 @@ independent and must not be summed together. Definitions live in `data/strata.js
 
 | Layer | Units | Source | Purpose |
 |---|---|---|---|
-| `circle` | 25 named places | `data/strata.json` | Descriptive study footprints, not a published detector sampling frame |
+| `circle` | 25 named places | `data/strata.json` | Descriptive study footprints |
 | `municipality` | 6,137 Greek LAUs | GISCO LAU 2021 | Finest official unit; carries population + area |
 | `region` | 13 περιφέρειες | GISCO NUTS 2021 level 2 | Regional reporting |
 | `nuts3` | 52 περιφερειακές ενότητες | GISCO NUTS 2021 level 3 | Carries the **official** Eurostat urban–rural typology |
@@ -18,8 +18,7 @@ downloads and are gitignored; the script is the reproducible artefact.
 
 A 12 km circle centred on Syntagma contains open sea and much of Piraeus. It is a fine
 *descriptive* footprint, but it cannot carry a claim about "the Municipality of
-Athens". The published 100-case Google Maps detector evaluation does not validate
-these circles or establish them as its sampling frame.
+Athens".
 
 ## Vintage
 
@@ -101,7 +100,8 @@ zero-heavy rural outcomes cannot be analysed.
 The active draw is 500 sidewalk-only marker cases, ten per principal LAU,
 seed 20260722, exact-radius-v2, with known per-LAU pools/probabilities. It samples
 drivable ways lacking sidewalk-family keys, not all eligible routing UNKNOWN
-ways. Its planned repeat round was withdrawn on 2026-11-18 (single-pass judgments).
+ways. A blinded repeat of 100 of these points (two per LAU) measures intra-rater
+consistency; see `docs/validation-protocol.md`.
 No reselection, sample replacement or harness change is prescribed here.
 
 `urban_summary.json` reports descriptive population/density rank correlations
@@ -135,8 +135,7 @@ improvements or measured whole-way survey costs.
 
 ## Named circles
 
-Retained for descriptive comparisons. These are not the sampling frame of the
-published Google Maps detector evaluation.
+Retained for descriptive comparisons.
 
 | Group | Stratum | Rationale |
 |---|---|---|

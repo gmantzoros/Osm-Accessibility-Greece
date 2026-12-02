@@ -166,15 +166,31 @@ population. Preserve the exact-radius-v2 cases, known probabilities and seed
 joint edge passability. Neither a marginal affirmative rate nor a binomial
 interval can be interpolated into component statistics. The unchanged UI's
 year/date/reason and generic reference also limit image-level reproducibility.
-There is no route calibration or calibrated physical-accessibility estimate.
 
 Do not redraw or regenerate the harness to inspect the frozen results. The
 historical three-arm draw is superseded. The separate continuity study has its
 own frame and does not repair model topology or turn this marker audit into
 network validation.
 
-The published source study concerns 100 Google Maps cases. No new OSM linkage or completed
-follow-up experiment is asserted here.
+## Audit-calibrated scenario
+
+`analysis/sidewalk_calibration_model.py` fits a penalised logistic model of
+sidewalk presence to the 413 judgeable audit points on routed road classes
+(road-class group, city class, community random intercept) and writes
+bootstrap probability tables per community and class group.
+`CalibrationMain` then gives every eligible road in the 50 audited
+communities that is UNKNOWN only for lack of a sidewalk statement an imputed
+whole-way state and recomputes connected components. C1 keeps other
+unresolved evidence strict and C2 admits it, with independent and
+street-level draws and missing-response variants. The implementation
+reproduces the pessimistic and optimistic per-community results exactly.
+
+The result is a model-conditional estimate for the audited principal
+communities, not a measure of physical accessibility or of national
+connectivity. It assumes that the sidewalk state is uniform along a way; the
+separate continuity check supports this for the 39 of its 60 ways with
+imagery at all three points. No marginal rate or binomial interval is
+interpolated: every replicate recomputes the graph.
 
 ## Changelog
 
@@ -187,3 +203,5 @@ follow-up experiment is asserted here.
   sensitivity execution linkage and active marker-audit limits; no recomputation.
 - 2026-10-09: separately executed and documented corrected Greek, 20-country
   and three-profile results; preserved frozen outputs and historical caveats.
+- 2026-12-02: documented the audit-calibrated scenario added on 2026-11-25, a
+  model-based imputation unlike the linear calibration removed on 2026-09-15.

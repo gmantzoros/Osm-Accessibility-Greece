@@ -6725,23 +6725,6 @@
    }
   }
  },
- "published_detector": {
-  "doi": "10.3390/app152413215",
-  "map_provider": "Google Maps",
-  "cases": 100,
-  "cities": {
-   "Athens": 67,
-   "Thessaloniki": 22,
-   "Patras": 10,
-   "Karystos": 1
-  },
-  "initial_success": 67,
-  "initial_current_road": 32,
-  "initial_failure": 1,
-  "resolved_after_movement": 24,
-  "final_success": 91,
-  "final_failure": 9
- },
  "destination_definition": {
   "unit": "OSM node/way records, not deduplicated facilities or station complexes",
   "stations": "railway station/halt and public_transport=station records",
@@ -33770,7 +33753,7 @@
   "component_threshold_km": 1.0,
   "strata_compared": 6228,
   "source_sha256": {
-   "analysis/corrected_model_impact.py": "cf53530955cbe33a69b05836c5e6d2362a36b8a18f9b79991328d20da226dce5",
+   "analysis/corrected_model_impact.py": "02271777241f2203f28a35c2c26bfea57a3a0a76ecfc8a6a204237301a27b6ff",
    "census/target/census.jar": "cdc1480ca05ee45d73f484974e1031e6838c8e7bc45c4435204a10f1b732c059",
    "results/countries/greece/feasibility.csv": "7ea1c9b7c60408d4af576c6fb7eee3cdfc486d454a1e4aeb10298ac6ec8a555b",
    "data/strata.json": "494bdaa38ae9a2cbad84dfd14fd9bbaf3b4645d9e8bfdc0ff0c16059499378b7",
@@ -34305,7 +34288,7 @@
    "results/impact/unified-conditional-2026-10-09/campaign/campaign_summary.json": "93b9b8176ebe99ed73a8fd2fc3a3e098c9a8692a42cc0472f3deed8ab28a63ca",
    "results/impact/unified-conditional-2026-10-09/campaign/maproulette_challenge.json": "13283c2dbf420b3dff0e42d980eb1baf0a8f9d532e1810647e0c20d18ec67a4c",
    "results/impact/unified-conditional-2026-10-09/campaign/maproulette_tasks.geojson": "2e54bca03cbd7d55925778d887ca0fec0bf7f6e7bc589d31af704dd1f6532315",
-   "results/analysis/corrected_model_impact.json": "0310477a95a279921ee37482e4643cd91cfacf113c0aa69c5c518d34fab6362e",
+   "results/analysis/corrected_model_impact.json": "f5533cd987dfe789a036c5af080ec69144fd589114ffded79a45ab591fb52d5a",
    "results/analysis/corrected_model_impact.csv": "bd8f152ba916848dd5dbe7e14c653378efc792969945529819434326cf739bbd",
    "results/census/audit_sample.csv": "df69117f043ab2389316c3847f387411f7e31a053c005f4ffee38f119162227d",
    "results/census/continuity_sample.csv": "eff2c0876efdb4d67f7df68aefb9d047e0e84854b83eaac565d3b55683e0610a",
@@ -34322,13 +34305,13 @@
    "paper/figures/src/pick_933896235308839.json": "815b87c8697f1fd7b36586d559f50763bb35c71b94b712e7f41175dfc859f543",
    "data/SNAPSHOT.txt": "e3320084f52a644774af2e914a876c2c23c9157d554e3316e4804ffe6d40a00c",
    "data/boundaries/municipalities.csv": "8d41ca475f8541db419675f37222c4cbd127ef227d32e3a30dd5cd5a43049829",
-   "analysis/paper_data.py": "68e37410c25615dcbebb625a9ff60854cdd287d8d05edfe84f2f75e94e7764cc",
+   "analysis/paper_data.py": "165e19ca3fb949155d22f4d744c4aa49376844f533c719e3182699140a0b7d60",
    "analysis/aggregate.py": "2ae2842b07c0924eeb06aaea9195d29d0bb66fda77a6a6460090494b58163431",
    "analysis/exposure.py": "600a2140d34d835856d15875fd0a5d13698a50fb18b58892e7522793abd237d4",
    "analysis/urban_scope.py": "a63ab795fc75afde5d0b79c12ad69cc863485a91cbf7322dd69de4376ccdfa23",
    "analysis/campaign.py": "a00fb1ff95f49deebdd45cf7eed663026178a33da9d909d38c0eece6732a8602",
    "analysis/targeting_distance.py": "08a8154ba8dece6f5e3d49300f0b8ea16e0a45319b8f521f5d77b61ad618d4f9",
-   "analysis/corrected_model_impact.py": "cf53530955cbe33a69b05836c5e6d2362a36b8a18f9b79991328d20da226dce5",
+   "analysis/corrected_model_impact.py": "02271777241f2203f28a35c2c26bfea57a3a0a76ecfc8a6a204237301a27b6ff",
    "analysis/continuity_audit.py": "1eef610963241119c3b91ed2d65b470def78dff2fb48a10fbf95c807e85cef34",
    "analysis/local_audit.py": "6fb84cf324ffb36b1d0fb19899a6efcfb2f66e23f6258ae5f4894df3b7f75f9f",
    "analysis/mapillary_join.py": "19fb0c5e94cac8e12cef1d259d22453f98ba53345ab1290e72f589c5cb1bc0c0",

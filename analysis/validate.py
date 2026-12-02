@@ -327,9 +327,6 @@ def main():
         values = value_distributions(load(os.path.join(CENSUS, "tag_values.csv")))
         check("bundle tag values preserve universes and aggregate before top-k",
               d.get("tag_values_by_universe") == values)
-        check("published detector is the 100-case Google Maps evaluation",
-              d.get("published_detector", {}).get("cases") == 100 and
-              d.get("published_detector", {}).get("map_provider") == "Google Maps")
         fe = d["feasibility_national"]
         check("bundle primary gap == eligible-length gap", close(fe["gap_pct"], primary["gap_pct"]))
         check("bundle all-length gap retained separately",

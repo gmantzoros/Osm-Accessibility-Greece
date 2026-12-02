@@ -246,13 +246,16 @@ within-area heterogeneity and profile assumptions remain.
 The active **500-case sidewalk-only marker audit**, ten cases in each of 50
 population-field-selected principal LAUs, estimates local visible provision
 within a **drivable-way sidewalk-key-absence** frame. It is not a sample of
-eligible routing UNKNOWN edges, route accessibility validation, a national
-omission census, or calibration of nonlinear graph closures. The exact-radius-v2
+eligible routing UNKNOWN edges, route accessibility validation or a national
+omission census. The audit-calibrated scenario uses it only through a fitted
+sidewalk-presence model, with whole-way imputation as a stated assumption (see
+`docs/routing-feasibility.md`). The exact-radius-v2
 draw retains seed 20260722 and known per-LAU pools/probabilities. Preserve it.
 Static images do not establish acoustic operation. The unchanged UI records
 year/date/reason and a generic location reference, not properly captured
 provider, notes, month/day or panorama identity. See the validation protocol
-for these limits; the planned repeat round was withdrawn on 2026-11-18.
+for these limits and for the 100-point blinded repeat round (2026-11-25), which
+replaced the 50-case plan withdrawn on 2026-11-18.
 
 ## Changelog
 
@@ -267,3 +270,5 @@ for these limits; the planned repeat round was withdrawn on 2026-11-18.
   the corrected model revision and be recomputed before use.
 - 2026-10-07: documentation aligned with the retained 500-case marker frame and
   eligible-mass headline; no model, input, sample or computation changed.
+- 2026-12-02: documented the audit-calibrated scenario and the completed 100-point
+  blinded repeat round; no model, input or sample changed.

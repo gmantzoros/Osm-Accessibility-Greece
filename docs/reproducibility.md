@@ -224,6 +224,25 @@ or manual observation is invoked. The subset cannot establish a complete
 external-neighbour halo or recover original legacy-cache query provenance;
 the original full-polygon screening remains separately identified.
 
+## Audit-calibrated scenario, tagging history and repeat agreement
+
+The model fit and the repeat agreement need the private audit exports, which
+are not distributed (Street View terms). `CalibrationMain` runs from compiled
+classes with the retained `census.jar` on the classpath, so the frozen JAR
+is not rebuilt.
+
+```powershell
+python analysis\sidewalk_calibration_model.py validation\audit_results_v2.csv results\calibration\sidewalk_model.json
+mvn -f census\pom.xml compile
+java -Xmx16g -cp "census\target\classes;census\target\census.jar" gr.mantzoros.osmaccess.CalibrationMain data\greece-latest.osm.pbf data\strata.json data\profile-bvi.json results\calibration\sidewalk_model.json results\calibration
+python analysis\audit_agreement.py validation\audit_results_v2.csv <repeat-export.csv> results\analysis\audit_agreement.json
+python analysis\tagging_trend.py results\trend
+python analysis\figures_strengthening.py paper\figures
+```
+
+`tagging_trend.py` sends only its tag filters and the public NUTS-2 polygons to
+the ohsome API; a later query can return slightly different counts.
+
 ## Package contents and exclusions
 
 The existing local working ZIP is a **historical frozen-model package**.
@@ -294,7 +313,9 @@ outcomes, with shared graph defects uncorrected. The separate corrected
 accessibility. Three default profiles and Greek BVI native scope/threshold
 artifacts are not a full factorial; **archived** native execution linkage is
 not repaired by new execution or packaging. The unchanged marker audit does
-not supply image-specific provenance or route calibration.
+not supply image-specific provenance; the audit-calibrated scenario is a
+model-conditional estimate for the audited communities (see
+`docs/routing-feasibility.md`).
 Data/media/dependency rights are separate from MIT code; see
 `docs\licensing.md`.
 

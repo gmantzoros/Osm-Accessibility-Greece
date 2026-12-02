@@ -13,7 +13,9 @@ timestamped preregistration. Do not backdate decisions or observations.
 - The marker frame consists of **drivable ways without sidewalk-family keys**
   (`sidewalk`, `sidewalk:left`, `sidewalk:right`, `sidewalk:both`), including
   classes/conditions that do not coincide with eligible routing-UNKNOWN edges.
-  It is **not an eligible-UNKNOWN calibration sample**.
+  It is **not a sample of eligible-UNKNOWN edges**; the audit-calibrated
+  scenario applies a fitted model to those edges as a stated assumption (see
+  `docs/routing-feasibility.md`).
 - Seed **`20260722`**, frame **`exact-radius-v2`**. Per-LAU pool/draw sizes,
   inclusion probabilities, pool hash and Greek input hash are retained in
   the existing sample/seed metadata. The radius metadata does not mean the

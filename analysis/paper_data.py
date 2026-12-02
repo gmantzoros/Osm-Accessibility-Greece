@@ -34,18 +34,6 @@ SENS = os.path.join(ROOT, "results", "profile_sensitivity", "profile_sensitivity
 
 CIRCLE_GROUPS = ["metro", "large_city", "medium_town", "small_town",
                  "island", "tourist_rural", "rural"]
-PUBLISHED_DETECTOR = {
-    "doi": "10.3390/app152413215",
-    "map_provider": "Google Maps",
-    "cases": 100,
-    "cities": {"Athens": 67, "Thessaloniki": 22, "Patras": 10, "Karystos": 1},
-    "initial_success": 67,
-    "initial_current_road": 32,
-    "initial_failure": 1,
-    "resolved_after_movement": 24,
-    "final_success": 91,
-    "final_failure": 9,
-}
 BPRI_WEIGHTS = {
     "v0": dict(zip(("legacy_node_coverage", "legacy_node_subtype", "legacy_node_tactile", "sound",
                     "sidewalk", "lit", "surface", "name"), (.20, .15, .15, .10, .15, .10, .05, .10))),
@@ -1508,8 +1496,6 @@ def main(audit_results=None, audit_repeat_results=None, audit_reference_date=Non
         with open(local_path, "w", encoding="utf-8") as stream:
             json.dump(d["manual_audit"], stream, ensure_ascii=False, indent=2)
             stream.write("\n")
-
-    d["published_detector"] = PUBLISHED_DETECTOR
 
     # ------------------------------------------------------------ destinations
     dest_path = os.path.join(CENSUS, "destinations.csv")
